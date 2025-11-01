@@ -18,7 +18,7 @@ class DashboardController extends Controller
 
         $registrations = Registration::with('items')
             ->orderBy('created_at', 'desc')
-            ->paginate(20);
+            ->paginate(5);
 
         return view('dashboard', compact(
             'totalRegistrations',

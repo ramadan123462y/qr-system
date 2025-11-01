@@ -7,6 +7,7 @@
     <title>Conference Dashboard</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
     <link rel="stylesheet" href="{{ URL::asset('assets/dashboard/dashboard.css') }}">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   </head>
   <body>
     <div class="container">
@@ -69,43 +70,7 @@
       @include('dashboard.sections.scanner')
     </div>
 
-    <!-- Modal for Registration Details -->
-    <div id="detailsModal" class="modal" style="display: none;">
-      <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <div id="modalBody"></div>
-      </div>
-    </div>
-
-    <!-- Modal for Payment Screenshot -->
-    <div id="imageModal" class="modal" style="display: none;">
-      <div class="modal-content">
-        <span class="close" onclick="closeImageModal()">&times;</span>
-        <img id="modalImage" src="" style="width: 100%; max-width: 800px;">
-      </div>
-    </div>
-
     <script src="{{ URL::asset('assets/dashboard/dashboard.js') }}"></script>
-    <script>
-      function showPaymentImage(imagePath) {
-        document.getElementById('imageModal').style.display = 'flex';
-        document.getElementById('modalImage').src = '/' + imagePath;
-      }
 
-      function closeImageModal() {
-        document.getElementById('imageModal').style.display = 'none';
-      }
-
-      function closeModal() {
-        document.getElementById('detailsModal').style.display = 'none';
-      }
-
-      // Close modal when clicking outside
-      window.onclick = function(event) {
-        if (event.target.classList.contains('modal')) {
-          event.target.style.display = 'none';
-        }
-      }
-    </script>
   </body>
 </html>
